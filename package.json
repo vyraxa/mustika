@@ -1,0 +1,19 @@
+{
+  "name": "mustika-amarta",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website dan API pendaftaran Mustika Amarta",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.0.0",
+    "express": "^5.1.0"
+  }
+}

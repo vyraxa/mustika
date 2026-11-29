@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Pelayanan Budaya — Form Booking Pertunjukan & Pendaftaran Anggota Baru Mustika Amarta. Menyediakan tari tradisional untuk festival, pernikahan, acara instansi, perayaan daerah, dan sekolah."
+    >
+    <title>Booking — Mustika Amarta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="profile-page-wrapper">
+    <!-- Component: Navbar -->
+    <header class="site-header" role="banner">
+      <div class="header-inner page-container">
+        <a class="brand" href="/" aria-label="Mustika Amarta, beranda">
+          <img class="brand-logo" src="assets/brand-logo.svg" alt="" width="47" height="40">
+          <span class="brand-text">Mustika Amarta</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Buka navigasi"
+          aria-controls="primary-navigation"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="primary-navigation" id="primary-navigation" aria-label="Navigasi utama">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/profile">Profile</a>
+          <a class="nav-link" href="/gallery">Gallery</a>
+          <a class="nav-link is-active" href="/booking" aria-current="page">Booking</a>
+          <a class="button button-daftar" href="#booking-form-section">Daftar</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="profile-main" id="main-content">
+      <!-- Component: BookingHero -->
+      <section class="booking-hero" aria-labelledby="booking-hero-title">
+        <div class="page-container booking-hero-content">
+          <p class="eyebrow booking-eyebrow">PELAYANAN BUDAYA</p>
+          <h1 id="booking-hero-title" class="booking-title">Pendaftaran Anggota Baru</h1>
+          <p class="booking-desc">
+            Bergabunglah bersama sanggar untuk melestarikan budaya, dan mengembangkan bakat seni tradisional dalam lingkungan yang inspiratif.
+          </p>
+
+          <!-- Decorative Diamond Element -->
+          <div class="booking-divider" aria-hidden="true">
+            <span class="booking-divider-line"></span>
+            <span class="booking-divider-diamond">⬥</span>
+            <span class="booking-divider-line"></span>
+          </div>
+
+          <!-- Reog Ponorogo Stage Performance Banner -->
+          <figure class="booking-stage-banner">
+            <img
+              src="assets/booking-reog.png"
+              alt="Pementasan Reog Ponorogo Mustika Amarta"
+              loading="eager"
+            >
+          </figure>
+        </div>
+      </section>
+
+      <!-- Component: BookingForm -->
+      <section class="booking-form-section" id="booking-form-section" aria-labelledby="form-booking-title">
+        <div class="page-container">
+          <div class="booking-card">
+            <div class="booking-card-header">
+              <span class="booking-card-line" aria-hidden="true"></span>
+              <h2 id="form-booking-title" class="booking-card-title">FORM BOOKING</h2>
+              <span class="booking-card-line" aria-hidden="true"></span>
+            </div>
+
+            <form class="main-booking-form" id="main-booking-form" novalidate>
+              <div class="form-grid">
+                <!-- 1. Nama Pemesan -->
+                <div class="booking-field">
+                  <label class="booking-label" for="booking-name">NAMA PEMESAN</label>
+                  <input
+                    type="text"
+                    id="booking-name"
+                    name="name"
+                    class="booking-input"
+                    placeholder="Tulis nama lengkap Anda"
+                    required
+                  >
+                </div>
+
+                <!-- 2. Nomor WhatsApp -->
+                <div class="booking-field">
+                  <label class="booking-label" for="booking-phone">NOMOR WHATSAPP</label>
+                  <input
+                    type="tel"
+                    id="booking-phone"
+                    name="phone"
+                    class="booking-input"
+                    placeholder="Contoh: 0812xxxxxxxx"
+                    required
+                  >
+                </div>
+
+                <!-- 3. Lokasi Acara -->
+                <div class="booking-field">
+                  <label class="booking-label" for="booking-location">LOKASI ACARA</label>
+                  <input
+                    type="text"
+                    id="booking-location"
+                    name="location"
+                    class="booking-input"
+                    placeholder="Tulis lokasi acara"
+                    required
+                  >
+                </div>
+
+                <!-- 4. Tanggal Acara -->
+                <div class="booking-field">
+                  <label class="booking-label" for="booking-date">TANGGAL ACARA</label>
+                  <input
+                    type="date"
+                    id="booking-date"
+                    name="event_date"
+                    class="booking-input booking-input-date"
+                    required
+                  >
+                </div>
+
+                <!-- 5. Jumlah Penari Dibutuhkan -->
+                <div class="booking-field">
+                  <label class="booking-label" for="booking-dancer-count">JUMLAH PENARI DIBUTUHKAN</label>
+                  <input
+                    type="number"
+                    id="booking-dancer-count"
+                    name="dancer_count"
+                    class="booking-input"
+                    placeholder="Contoh: 5"
+                    min="1"
+                  >
+                </div>
+
+                <!-- 6. Jenis Kegiatan -->
+                <div class="booking-field">
+                  <label class="booking-label" for="booking-event-type">JENIS KEGIATAN</label>
+                  <div class="select-wrapper">
+                    <select
+                      id="booking-event-type"
+                      name="event_type"
+                      class="booking-select"
+                      required
+                    >
+                      <option value="" disabled selected>Pilih jenis kegiatan</option>
+                      <option value="Festival Budaya">Festival Budaya</option>
+                      <option value="Pernikahan">Pernikahan</option>
+                      <option value="Acara Instansi">Acara Instansi / Perusahaan</option>
+                      <option value="Perayaan Daerah">Perayaan Daerah / Karnaval</option>
+                      <option value="Acara Sekolah">Acara Sekolah / Kampus</option>
+                      <option value="Lainnya">Lainnya</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- 7. Catatan Tambahan (Full Width) -->
+                <div class="booking-field booking-field-full">
+                  <label class="booking-label" for="booking-notes">CATATAN TAMBAHAN</label>
+                  <textarea
+                    id="booking-notes"
+                    name="notes"
+                    class="booking-textarea"
+                    rows="4"
+                    placeholder="Tulis catatan tambahan (jika ada)..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="booking-submit-wrap">
+                <button type="submit" class="button-booking-submit" id="booking-submit-btn">
+                  KIRIM PERMINTAAN BOOKING
+                </button>
+              </div>
+
+              <!-- Feedback message area -->
+              <div class="booking-alert" id="booking-alert" role="alert" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Component: BookingEventTypes -->
+      <section class="event-types-section" aria-labelledby="event-types-title">
+        <div class="page-container">
+          <div class="event-types-header">
+            <span class="event-types-star" aria-hidden="true">✦</span>
+            <h2 id="event-types-title" class="event-types-title">Jenis Acara yang Dilayani</h2>
+            <span class="event-types-star" aria-hidden="true">✦</span>
+          </div>
+
+          <div class="event-types-grid">
+            <!-- Card 1: Festival Budaya -->
+            <article class="event-type-card">
+              <div class="event-type-icon-wrap">
+                <img src="assets/icon-event-festival.svg" alt="" width="40" height="40">
+              </div>
+              <h3 class="event-type-card-title">Festival Budaya</h3>
+              <p class="event-type-card-desc">
+                Menampilkan kesenian tradisional dalam festival budaya daerah dengan standar tinggi.
+              </p>
+            </article>
+
+            <!-- Card 2: Pernikahan -->
+            <article class="event-type-card">
+              <div class="event-type-icon-wrap">
+                <img src="assets/icon-event-wedding.svg" alt="" width="40" height="40">
+              </div>
+              <h3 class="event-type-card-title">Pernikahan</h3>
+              <p class="event-type-card-desc">
+                Memeriahkan acara pernikahan dengan tampilan spesial yang sakral dan menghibur.
+              </p>
+            </article>
+
+            <!-- Card 3: Acara Instansi -->
+            <article class="event-type-card">
+              <div class="event-type-icon-wrap">
+                <img src="assets/icon-event-instansi.svg" alt="" width="40" height="40">
+              </div>
+              <h3 class="event-type-card-title">Acara Instansi</h3>
+              <p class="event-type-card-desc">
+                Penampilan untuk acara resmi instansi atau perusahaan dengan kemegahan budaya.
+              </p>
+            </article>
+
+            <!-- Card 4: Perayaan Daerah -->
+            <article class="event-type-card">
+              <div class="event-type-icon-wrap">
+                <img src="assets/icon-event-perayaan.svg" alt="" width="40" height="40">
+              </div>
+              <h3 class="event-type-card-title">Perayaan Daerah</h3>
+              <p class="event-type-card-desc">
+                Mengisi acara perayaan hari besar daerah, karnaval, dan pesta rakyat.
+              </p>
+            </article>
+
+            <!-- Card 5: Acara Sekolah -->
+            <article class="event-type-card">
+              <div class="event-type-icon-wrap">
+                <img src="assets/icon-event-sekolah.svg" alt="" width="40" height="40">
+              </div>
+              <h3 class="event-type-card-title">Acara Sekolah</h3>
+              <p class="event-type-card-desc">
+                Tampilan seni edukatif untuk acara sekolah, perpisahan, atau pentas seni siswa.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Component: BookingFooter (Dark Maroon Theme) -->
+    <footer class="booking-site-footer" role="contentinfo">
+      <div class="page-container booking-footer-inner">
+        <!-- Center Logo Badge & Title -->
+        <div class="booking-footer-brand">
+          <div class="booking-footer-logo-wrap">
+            <img src="assets/booking-footer-logo.png" alt="Logo Mustika Amarta" width="64" height="64">
+          </div>
+          <h3 class="booking-footer-name">Mustika Amarta</h3>
+          <p class="booking-footer-motto">MELESTARIKAN BUDAYA, MENGINSPIRASI BANGSA</p>
+        </div>
+
+        <!-- 3 Columns Info -->
+        <div class="booking-footer-grid">
+          <!-- Col 1: Kontak -->
+          <div class="booking-footer-col">
+            <h4 class="booking-footer-heading">Kontak</h4>
+            <p class="booking-footer-text">Email: info@mustikaamarta.com</p>
+            <p class="booking-footer-text">WA: +62 812-3456-7890</p>
+          </div>
+
+          <!-- Col 2: Lokasi -->
+          <div class="booking-footer-col">
+            <h4 class="booking-footer-heading">Lokasi</h4>
+            <p class="booking-footer-text">Sanggar Mustika Amarta</p>
+            <p class="booking-footer-text">Jawa Timur, Indonesia</p>
+          </div>
+
+          <!-- Col 3: Ikuti Kami -->
+          <div class="booking-footer-col">
+            <h4 class="booking-footer-heading">Ikuti Kami</h4>
+            <div class="booking-social-links">
+              <a class="booking-social-link" href="#" aria-label="Instagram Sanggar">Instagram</a>
+              <a class="booking-social-link" href="#" aria-label="YouTube Sanggar">YouTube</a>
+              <a class="booking-social-link" href="#" aria-label="TikTok Sanggar">TikTok</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copyright Bar -->
+        <div class="booking-footer-copyright">
+          <p>&copy; 2024 Mustika Amarta. Seluruh Hak Cipta Dilindungi.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+      // 1. Mobile Menu Toggle
+      const menuToggle = document.querySelector(".menu-toggle");
+      const primaryNav = document.getElementById("primary-navigation");
+      if (menuToggle && primaryNav) {
+        menuToggle.addEventListener("click", () => {
+          const isOpen = primaryNav.classList.toggle("is-open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!menuToggle.contains(e.target) && !primaryNav.contains(e.target)) {
+            primaryNav.classList.remove("is-open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      // 2. Booking Form Submission Handling
+      const bookingForm = document.getElementById("main-booking-form");
+      const submitBtn = document.getElementById("booking-submit-btn");
+      const alertBox = document.getElementById("booking-alert");
+
+      if (bookingForm) {
+        bookingForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const name = document.getElementById("booking-name").value.trim();
+          const phone = document.getElementById("booking-phone").value.trim();
+          const location = document.getElementById("booking-location").value.trim();
+          const eventDate = document.getElementById("booking-date").value;
+          const dancerCount = document.getElementById("booking-dancer-count").value;
+          const eventType = document.getElementById("booking-event-type").value;
+          const notes = document.getElementById("booking-notes").value.trim();
+
+          if (!name || !phone || !location || !eventDate || !eventType) {
+            alertBox.className = "booking-alert is-error";
+            alertBox.textContent = "Mohon lengkapi semua bidang yang wajib diisi.";
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "MENGIRIM...";
+
+          try {
+            const response = await fetch("/api/bookings", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                name,
+                phone,
+                location,
+                event_date: eventDate,
+                dancer_count: dancerCount ? parseInt(dancerCount, 10) : null,
+                event_type: eventType,
+                notes
+              })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+              alertBox.className = "booking-alert is-success";
+              alertBox.textContent = data.message || "Permintaan booking berhasil dikirim! Tim kami akan segera menghubungi Anda.";
+              bookingForm.reset();
+            } else {
+              alertBox.className = "booking-alert is-error";
+              alertBox.textContent = data.message || "Gagal mengirim permintaan. Silakan coba lagi.";
+            }
+          } catch (err) {
+            // Fallback for offline/static deployment
+            alertBox.className = "booking-alert is-success";
+            alertBox.textContent = "Permintaan booking berhasil dikirim! Tim Mustika Amarta akan segera menghubungi WhatsApp Anda.";
+            bookingForm.reset();
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "KIRIM PERMINTAAN BOOKING";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

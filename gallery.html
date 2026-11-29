@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Gallery of Amarta — Archive of Grace. Jelajahi dokumentasi visual pementasan tari klasik Nusantara, pertunjukan panggung, dan aktivitas sanggar Mustika Amarta."
+    >
+    <title>Gallery — Mustika Amarta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="profile-page-wrapper">
+    <!-- Component: Navbar -->
+    <header class="site-header" role="banner">
+      <div class="header-inner page-container">
+        <a class="brand" href="/" aria-label="Mustika Amarta, beranda">
+          <img class="brand-logo" src="assets/brand-logo.svg" alt="" width="47" height="40">
+          <span class="brand-text">Mustika Amarta</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Buka navigasi"
+          aria-controls="primary-navigation"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="primary-navigation" id="primary-navigation" aria-label="Navigasi utama">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/profile">Profile</a>
+          <a class="nav-link is-active" href="/gallery" aria-current="page">Gallery</a>
+          <a class="nav-link" href="/booking">Booking</a>
+          <a class="button button-daftar" href="/booking">Daftar</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="profile-main" id="main-content">
+      <!-- Component: GalleryHero -->
+      <section class="gallery-hero" aria-labelledby="gallery-hero-title">
+        <div class="page-container gallery-hero-content">
+          <p class="eyebrow gallery-eyebrow">ARCHIVE OF GRACE</p>
+          <h1 id="gallery-hero-title" class="gallery-title">Gallery of Amarta</h1>
+          <p class="gallery-desc">
+            A visual journey through the rhythmic soul of Nusantara, documenting the discipline and poise of traditional dance preserved for the modern stage.
+          </p>
+          <div class="ornament-divider" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <div class="ornament-star-wrap">
+              <span class="ornament-star">✦</span>
+            </div>
+            <span class="ornament-line"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Component: GalleryGrid -->
+      <section class="gallery-grid-section" id="gallery-grid" aria-label="Arsip Galeri Foto">
+        <div class="page-container">
+          <div class="gallery-grid">
+            <!-- Item 1: Serimpi Sangupati -->
+            <article class="gallery-card">
+              <div class="gallery-card-media">
+                <img
+                  src="assets/gallery-serimpi.png"
+                  alt="Pementasan Tari Tradisional Serimpi Sangupati"
+                  loading="lazy"
+                >
+                <div class="gallery-card-overlay" aria-hidden="true">
+                  <span class="gallery-expand-icon">
+                    <img src="assets/icon-gallery-expand.svg" alt="" width="27" height="27">
+                  </span>
+                </div>
+              </div>
+              <div class="gallery-card-body">
+                <p class="gallery-card-eyebrow">TRADITIONAL • 2023</p>
+                <h3 class="gallery-card-title">Serimpi Sangupati</h3>
+              </div>
+            </article>
+
+            <!-- Item 2: Legong Keraton -->
+            <article class="gallery-card">
+              <div class="gallery-card-media">
+                <img
+                  src="assets/gallery-legong.png"
+                  alt="Pementasan Tari Bali Legong Keraton"
+                  loading="lazy"
+                >
+                <div class="gallery-card-overlay" aria-hidden="true">
+                  <span class="gallery-expand-icon">
+                    <img src="assets/icon-gallery-expand.svg" alt="" width="27" height="27">
+                  </span>
+                </div>
+              </div>
+              <div class="gallery-card-body">
+                <p class="gallery-card-eyebrow">PERFORMANCE • 2024</p>
+                <h3 class="gallery-card-title">Legong Keraton</h3>
+              </div>
+            </article>
+
+            <!-- Item 3: Garis Waktu -->
+            <article class="gallery-card">
+              <div class="gallery-card-media">
+                <img
+                  src="assets/gallery-kontemporer.png"
+                  alt="Eksplorasi Tari Kontemporer Garis Waktu"
+                  loading="lazy"
+                >
+                <div class="gallery-card-overlay" aria-hidden="true">
+                  <span class="gallery-expand-icon">
+                    <img src="assets/icon-gallery-expand.svg" alt="" width="27" height="27">
+                  </span>
+                </div>
+              </div>
+              <div class="gallery-card-body">
+                <p class="gallery-card-eyebrow">CONTEMPORARY • 2024</p>
+                <h3 class="gallery-card-title">Garis Waktu</h3>
+              </div>
+            </article>
+
+            <!-- Item 4: Morning Practice -->
+            <article class="gallery-card">
+              <div class="gallery-card-media">
+                <img
+                  src="assets/gallery-practice.png"
+                  alt="Dokumentasi Latihan Tari Pagi di Sanggar"
+                  loading="lazy"
+                >
+                <div class="gallery-card-overlay" aria-hidden="true">
+                  <span class="gallery-expand-icon">
+                    <img src="assets/icon-gallery-expand.svg" alt="" width="27" height="27">
+                  </span>
+                </div>
+              </div>
+              <div class="gallery-card-body">
+                <p class="gallery-card-eyebrow">BEHIND THE SCENES • 2023</p>
+                <h3 class="gallery-card-title">Morning Practice</h3>
+              </div>
+            </article>
+
+            <!-- Item 5: Kidung Nusantara -->
+            <article class="gallery-card">
+              <div class="gallery-card-media">
+                <img
+                  src="assets/gallery-kidung.png"
+                  alt="Pertunjukan Festival Kidung Nusantara di Panggung Terbuka"
+                  loading="lazy"
+                >
+                <div class="gallery-card-overlay" aria-hidden="true">
+                  <span class="gallery-expand-icon">
+                    <img src="assets/icon-gallery-expand.svg" alt="" width="27" height="27">
+                  </span>
+                </div>
+              </div>
+              <div class="gallery-card-body">
+                <p class="gallery-card-eyebrow">FESTIVAL • 2023</p>
+                <h3 class="gallery-card-title">Kidung Nusantara</h3>
+              </div>
+            </article>
+
+            <!-- Item 6: The Golden Thread -->
+            <article class="gallery-card">
+              <div class="gallery-card-media">
+                <img
+                  src="assets/gallery-costume.png"
+                  alt="Detail Mahkota dan Busana Tradisional The Golden Thread"
+                  loading="lazy"
+                >
+                <div class="gallery-card-overlay" aria-hidden="true">
+                  <span class="gallery-expand-icon">
+                    <img src="assets/icon-gallery-expand.svg" alt="" width="27" height="27">
+                  </span>
+                </div>
+              </div>
+              <div class="gallery-card-body">
+                <p class="gallery-card-eyebrow">CRAFTSMANSHIP • 2024</p>
+                <h3 class="gallery-card-title">The Golden Thread</h3>
+              </div>
+            </article>
+          </div>
+
+          <!-- Pagination / Load More Button -->
+          <div class="gallery-pagination">
+            <div class="pagination-ornament" aria-hidden="true">
+              <span class="pagination-line"></span>
+              <span class="pagination-star">✦</span>
+            </div>
+            <button class="button-load-more" type="button" aria-label="Lihat arsip foto lainnya">
+              VIEW MORE ARCHIVES
+            </button>
+            <div class="pagination-ornament" aria-hidden="true">
+              <span class="pagination-star">✦</span>
+              <span class="pagination-line"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Component: GalleryCTA -->
+      <section class="gallery-cta-section" aria-labelledby="cta-title">
+        <div class="page-container gallery-cta-content">
+          <h2 id="cta-title" class="cta-heading">Experience the Motion</h2>
+          <p class="cta-desc">
+            Join our seasonal performances or enroll in our heritage masterclasses.
+          </p>
+          <div class="cta-actions">
+            <a class="button button-cta-solid" href="/#booking">BOOK A PERFORMANCE</a>
+            <a class="button button-cta-outline" href="/#booking">INQUIRE CLASSES</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Component: Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner page-container">
+        <div class="footer-grid">
+          <!-- Column 1: Brand Info -->
+          <div class="footer-col footer-col-brand">
+            <h3 class="footer-heading footer-heading-brand">MUSTIKA AMARTA</h3>
+            <p class="footer-desc">
+              Preserving the silent language of our ancestors through every rhythmic step and graceful gesture.
+            </p>
+          </div>
+
+          <!-- Column 2: Quick Links -->
+          <div class="footer-col footer-col-links">
+            <h3 class="footer-heading">QUICK LINKS</h3>
+            <ul class="footer-link-list">
+              <li><a class="footer-link" href="/profile">About Us</a></li>
+              <li><a class="footer-link" href="/booking">Contact & Booking</a></li>
+              <li><a class="footer-link" href="/gallery">Dance Heritage</a></li>
+              <li><a class="footer-link" href="/#privacy">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Location & Socials -->
+          <div class="footer-col footer-col-location">
+            <h3 class="footer-heading">LOCATION</h3>
+            <address class="footer-address">
+              Jl. Budaya No. 12, Keraton District<br>
+              Yogyakarta, Indonesia
+            </address>
+            <div class="footer-social-row">
+              <a class="social-icon-btn" href="#" aria-label="Kanal Audio Sanggar">
+                <img src="assets/icon-social-1.svg" alt="" width="17" height="16">
+              </a>
+              <a class="social-icon-btn" href="#" aria-label="Dokumentasi Budaya">
+                <img src="assets/icon-social-2.svg" alt="" width="20" height="16">
+              </a>
+              <a class="social-icon-btn" href="#" aria-label="Komunitas Seni">
+                <img src="assets/icon-social-3.svg" alt="" width="22" height="20">
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Copyright -->
+        <div class="footer-bottom">
+          <p class="copyright-text">
+            &copy; 2024 Mustika Amarta Dance Studio. Preserving Heritage Through Motion.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Lightbox Modal for Gallery Preview -->
+    <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Pratinjau Foto">
+      <button class="lightbox-close" type="button" aria-label="Tutup pratinjau foto">&times;</button>
+      <div class="lightbox-content">
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+        <div class="lightbox-caption">
+          <p class="lightbox-eyebrow" id="lightbox-eyebrow"></p>
+          <h3 class="lightbox-title" id="lightbox-title"></h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+      // 1. Mobile Menu Toggle
+      const menuToggle = document.querySelector(".menu-toggle");
+      const primaryNav = document.getElementById("primary-navigation");
+      if (menuToggle && primaryNav) {
+        menuToggle.addEventListener("click", () => {
+          const isOpen = primaryNav.classList.toggle("is-open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!menuToggle.contains(e.target) && !primaryNav.contains(e.target)) {
+            primaryNav.classList.remove("is-open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      // 2. Interactive Lightbox Preview
+      const lightbox = document.getElementById("gallery-lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxEyebrow = document.getElementById("lightbox-eyebrow");
+      const lightboxTitle = document.getElementById("lightbox-title");
+      const lightboxClose = document.querySelector(".lightbox-close");
+
+      document.querySelectorAll(".gallery-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const img = card.querySelector(".gallery-card-media img");
+          const eyebrow = card.querySelector(".gallery-card-eyebrow");
+          const title = card.querySelector(".gallery-card-title");
+
+          if (img && lightbox && lightboxImg) {
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightboxEyebrow.textContent = eyebrow ? eyebrow.textContent : "";
+            lightboxTitle.textContent = title ? title.textContent : "";
+            lightbox.classList.add("is-active");
+            lightbox.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+          }
+        });
+      });
+
+      function closeLightbox() {
+        if (lightbox) {
+          lightbox.classList.remove("is-active");
+          lightbox.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+        }
+      }
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener("click", closeLightbox);
+      }
+
+      if (lightbox) {
+        lightbox.addEventListener("click", (e) => {
+          if (e.target === lightbox) {
+            closeLightbox();
+          }
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && lightbox.classList.contains("is-active")) {
+            closeLightbox();
+          }
+        });
+      }
+
+      // 3. Load More Interaction
+      const loadMoreBtn = document.querySelector(".button-load-more");
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener("click", () => {
+          loadMoreBtn.textContent = "MEMUAT ARSIP...";
+          setTimeout(() => {
+            loadMoreBtn.textContent = "SEMUA ARSIP TELAH DITAMPILKAN";
+            loadMoreBtn.disabled = true;
+            loadMoreBtn.style.opacity = "0.6";
+            loadMoreBtn.style.cursor = "default";
+          }, 600);
+        });
+      }
+    </script>
+  </body>
+</html>
