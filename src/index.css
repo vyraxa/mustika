@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #410007;
+  --color-burgundy-soft: #630d16;
+  --color-burgundy-deep: #4a0404;
+  --color-burgundy-brand: #450a0a;
+  --color-gold: #b49102;
+  --color-gold-dark: #735c00;
+  --color-gold-warm: #c5a059;
+  --color-gold-pale: #ffe088;
+  --color-cream: #fff8f5;
+  --color-cream-deep: #fbf2ed;
+  --color-sand: #f5ece7;
+  --color-ink: #564241;
+  --color-muted: #78716c;
+
+  --font-sans: "Manrope", sans-serif;
+  --font-serif: "Noto Serif", serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --header-height: 73px;
+  }
+
+  @media (max-width: 900px) {
+    :root {
+      --header-height: 68px;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 16px);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 4px;
+  }
+}
+
+.page-container {
+  width: min(100% - 64px, 1280px);
+  margin-inline: auto;
+}
+
+@media (max-width: 680px) {
+  .page-container {
+    width: min(100% - 40px, 1280px);
+  }
+}
+
+.hero-shade {
+  background:
+    linear-gradient(90deg, #410007 0%, rgb(65 0 7 / 94%) 36%, rgb(65 0 7 / 45%) 68%, rgb(65 0 7 / 15%) 100%),
+    linear-gradient(0deg, rgb(65 0 7 / 25%), transparent 48%);
+}
+
+@media (max-width: 680px) {
+  .hero-shade {
+    background:
+      linear-gradient(90deg, rgb(65 0 7 / 96%), rgb(65 0 7 / 68%) 70%, rgb(65 0 7 / 48%)),
+      linear-gradient(0deg, rgb(65 0 7 / 30%), transparent);
+  }
+}
+
+.heritage-texture-bg {
+  background: url("/assets/heritage-texture.png") top left / 512px 512px repeat;
+}
+
+.profile-pattern-bg {
+  background-image: url("/assets/pattern-texture.png");
+  background-size: 512px 512px;
+  background-repeat: repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
