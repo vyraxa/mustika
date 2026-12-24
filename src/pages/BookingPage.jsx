@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Navbar from "../components/Navbar";
 import BookingFooter from "../components/BookingFooter";
-import { BOOKING_EVENT_OPTIONS, EVENT_TYPES } from "../data/content";
+import { useContent } from "../context/ContentContext";
 
 const INITIAL_FORM = {
   name: "",
@@ -14,9 +14,12 @@ const INITIAL_FORM = {
 };
 
 /**
- * Booking page with performance booking form (/api/bookings) and served event types.
+ * Booking page with performance booking form (/api/bookings) and dynamic event types.
  */
 export default function BookingPage() {
+  const { sections, eventTypes } = useContent();
+  const hero = sections.booking_hero || {};
+
   const [form, setForm] = useState(INITIAL_FORM);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [alert, setAlert] = useState({ type: "", message: "" });
@@ -87,6 +90,8 @@ export default function BookingPage() {
     }
   }
 
+  const cardEventTypes = eventTypes.filter((item) => item.show_card !== false);
+
   return (
     <div id="top" className="relative min-h-screen bg-cream">
       <div
@@ -104,17 +109,16 @@ export default function BookingPage() {
         >
           <div className="page-container flex flex-col items-center">
             <p className="m-0 mb-[10px] font-serif text-[clamp(32px,5vw,48px)] font-bold tracking-[2.4px] text-gold-warm uppercase">
-              PELAYANAN BUDAYA
+              {hero.eyebrow}
             </p>
             <h1
               id="booking-hero-title"
               className="m-0 mb-4 font-serif text-[clamp(22px,3.5vw,30px)] leading-[1.25] font-bold text-burgundy-deep"
             >
-              Pendaftaran Anggota Baru
+              {hero.title}
             </h1>
             <p className="mx-auto mb-6 max-w-[672px] font-sans text-[17px] leading-[1.65] text-ink">
-              Bergabunglah bersama sanggar untuk melestarikan budaya, dan mengembangkan bakat seni
-              tradisional dalam lingkungan yang inspiratif.
+              {hero.body}
             </p>
 
             <div className="mb-9 flex items-center justify-center gap-3" aria-hidden="true">
@@ -126,8 +130,8 @@ export default function BookingPage() {
             <figure className="mx-auto w-full max-w-[1074px] overflow-hidden rounded-[12px] shadow-[0_16px_40px_rgb(74_4_4/12%)]">
               <img
                 className="block h-auto w-full object-cover"
-                src="/assets/booking-reog.png"
-                alt="Pementasan Reog Ponorogo Mustika Amarta"
+                src={hero.image_url || "/assets/booking-reog.png"}
+                alt={hero.image_alt || "Pementasan Reog Ponorogo Mustika Amarta"}
                 loading="eager"
               />
             </figure>
@@ -268,9 +272,9 @@ export default function BookingPage() {
                         <option value="" disabled>
                           Pilih jenis kegiatan
                         </option>
-                        {BOOKING_EVENT_OPTIONS.map((opt) => (
-                          <option key={opt.value} value={opt.value}>
-                            {opt.label}
+                        {eventTypes.map((opt) => (
+                          <option key={opt.id || opt.slug} value={opt.title}>
+                            {opt.option_label || opt.title}
                           </option>
                         ))}
                       </select>
@@ -354,13 +358,18 @@ export default function BookingPage() {
             </div>
 
             <div className="mx-auto flex max-w-[1152px] flex-wrap justify-center gap-7 max-[768px]:gap-5">
-              {EVENT_TYPES.map((eventType) => (
+              {cardEventTypes.map((eventType) => (
                 <article
-                  key={eventType.id}
+                  key={eventType.id || eventType.slug}
                   className="group flex min-w-[280px] max-w-[360px] flex-[0_1_calc(33.333%-20px)] flex-col items-center rounded-[16px] border border-gold-warm/25 bg-white px-6 py-9 text-center shadow-[0_2px_8px_rgb(0_0_0/3%)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-warm/50 hover:shadow-[0_14px_28px_rgb(74_4_4/8%)] max-[768px]:max-w-full max-[768px]:flex-[1_1_100%]"
                 >
                   <div className="mb-5 flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#f9f5eb] transition-transform duration-300 group-hover:scale-108">
-                    <img src={eventType.icon} alt="" width="40" height="40" />
+                    <img
+                      src={eventType.icon_url || "/assets/icon-event-festival.svg"}
+                      alt=""
+                      width="40"
+                      height="40"
+                    />
                   </div>
                   <h3 className="m-0 mb-[10px] font-serif text-[20px] font-bold text-burgundy-deep">
                     {eventType.title}

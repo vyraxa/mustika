@@ -49,8 +49,8 @@ export default function LightboxModal({ item, onClose }) {
       <div className="relative flex w-full max-w-[900px] flex-col gap-4 rounded border border-gold-dark/20 bg-cream p-4 shadow-[0_24px_64px_rgb(0_0_0/50%)]">
         <img
           className="max-h-[70vh] w-full rounded-[2px] bg-black object-contain"
-          src={item.image}
-          alt={item.alt}
+          src={item.image_url || item.image}
+          alt={item.image_alt || item.alt}
         />
         <div className="px-3 py-2">
           <p className="m-0 mb-1 font-sans text-[13px] font-semibold text-gold-dark uppercase">

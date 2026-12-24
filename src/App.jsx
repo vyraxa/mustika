@@ -4,12 +4,16 @@ import HomePage from "./pages/HomePage";
 import ProfilePage from "./pages/ProfilePage";
 import GalleryPage from "./pages/GalleryPage";
 import BookingPage from "./pages/BookingPage";
+import LoginPage from "./pages/LoginPage";
+import AdminPage from "./pages/AdminPage";
 
 const PAGE_TITLES = {
   "/": "Mustika Amarta — Pelestari Budaya Nusantara",
   "/profile": "Profil — Mustika Amarta",
   "/gallery": "Gallery — Mustika Amarta",
-  "/booking": "Booking — Mustika Amarta"
+  "/booking": "Booking — Mustika Amarta",
+  "/login": "Login — Mustika Amarta",
+  "/admin": "Admin Dashboard — Mustika Amarta"
 };
 
 /**
@@ -48,6 +52,8 @@ export default function App() {
         <Route path="/gallery.html" element={<Navigate to="/gallery" replace />} />
         <Route path="/booking" element={<BookingPage />} />
         <Route path="/booking.html" element={<Navigate to="/booking" replace />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>
