@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 const NAV_ITEMS = [
   { to: "/", label: "Home", end: true },
@@ -9,12 +10,13 @@ const NAV_ITEMS = [
 ];
 
 /**
- * Sticky responsive site header with desktop links and mobile dropdown menu.
+ * Sticky responsive site header with desktop links, role-aware Admin/Login link, and mobile dropdown menu.
  */
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef(null);
   const location = useLocation();
+  const { user, isAdmin, logout } = useAuth();
 
   useEffect(() => {
     setMenuOpen(false);
@@ -84,7 +86,7 @@ export default function Navbar() {
         <nav
           id="primary-navigation"
           aria-label="Navigasi utama"
-          className={`flex h-full items-center gap-8 max-[900px]:gap-5 max-[680px]:absolute max-[680px]:top-full max-[680px]:right-0 max-[680px]:left-0 max-[680px]:h-auto max-[680px]:flex-col max-[680px]:items-stretch max-[680px]:gap-0 max-[680px]:border-b max-[680px]:border-[#ca8a04]/20 max-[680px]:bg-[#fff7ed]/98 max-[680px]:px-5 max-[680px]:pt-2 max-[680px]:pb-[18px] max-[680px]:shadow-[0_14px_20px_rgb(65_0_7/10%)] ${
+          className={`flex h-full items-center gap-7 max-[900px]:gap-4 max-[680px]:absolute max-[680px]:top-full max-[680px]:right-0 max-[680px]:left-0 max-[680px]:h-auto max-[680px]:flex-col max-[680px]:items-stretch max-[680px]:gap-0 max-[680px]:border-b max-[680px]:border-[#ca8a04]/20 max-[680px]:bg-[#fff7ed]/98 max-[680px]:px-5 max-[680px]:pt-2 max-[680px]:pb-[18px] max-[680px]:shadow-[0_14px_20px_rgb(65_0_7/10%)] ${
             menuOpen ? "max-[680px]:flex" : "max-[680px]:hidden"
           }`}
         >
@@ -104,6 +106,42 @@ export default function Navbar() {
               {item.label}
             </NavLink>
           ))}
+
+          {isAdmin ? (
+            <NavLink
+              to="/admin"
+              className={({ isActive }) =>
+                `inline-flex h-full max-[680px]:h-auto max-[680px]:min-h-[48px] items-center border-b-2 text-[14px] no-underline transition-colors duration-150 ${
+                  isActive
+                    ? "border-[#ca8a04] max-[680px]:border-gold-dark/25 font-bold text-[#7f1d1d]"
+                    : "border-transparent max-[680px]:border-gold-dark/12 font-semibold text-gold-dark hover:border-[#ca8a04] hover:text-[#7f1d1d]"
+                }`
+              }
+            >
+              Admin
+            </NavLink>
+          ) : user ? (
+            <button
+              type="button"
+              onClick={logout}
+              className="inline-flex h-full max-[680px]:h-auto max-[680px]:min-h-[48px] cursor-pointer items-center border-0 border-b-2 border-transparent bg-transparent p-0 text-left text-[14px] text-[#57534e] transition-colors duration-150 hover:text-[#7f1d1d]"
+            >
+              Logout ({user.name.split(" ")[0]})
+            </button>
+          ) : (
+            <NavLink
+              to="/login"
+              className={({ isActive }) =>
+                `inline-flex h-full max-[680px]:h-auto max-[680px]:min-h-[48px] items-center border-b-2 text-[14px] no-underline transition-colors duration-150 ${
+                  isActive
+                    ? "border-[#ca8a04] max-[680px]:border-gold-dark/25 font-bold text-[#7f1d1d]"
+                    : "border-transparent max-[680px]:border-gold-dark/12 text-[#57534e] hover:border-[#ca8a04] hover:text-[#7f1d1d]"
+                }`
+              }
+            >
+              Login
+            </NavLink>
+          )}
 
           <Link
             className="inline-flex min-h-[40px] items-center justify-center bg-burgundy px-6 py-2 text-[12px] font-bold tracking-[1.2px] text-white uppercase no-underline transition-colors duration-150 hover:bg-[#7b101d] max-[680px]:mt-[14px]"

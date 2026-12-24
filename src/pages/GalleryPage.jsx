@@ -4,12 +4,16 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import OrnamentDivider from "../components/OrnamentDivider";
 import LightboxModal from "../components/LightboxModal";
-import { GALLERY_ITEMS } from "../data/content";
+import { useContent } from "../context/ContentContext";
 
 /**
- * Gallery page displaying curated dance photographs, interactive lightbox, and call-to-action.
+ * Gallery page displaying dynamic dance photographs, interactive lightbox, and call-to-action.
  */
 export default function GalleryPage() {
+  const { sections, gallery } = useContent();
+  const hero = sections.gallery_hero || {};
+  const cta = sections.gallery_cta || {};
+
   const [selectedItem, setSelectedItem] = useState(null);
   const [archiveStatus, setArchiveStatus] = useState("idle");
 
@@ -45,17 +49,16 @@ export default function GalleryPage() {
         >
           <div className="page-container flex flex-col items-center">
             <p className="m-0 mb-3 font-sans text-[16px] font-semibold tracking-[1.6px] text-gold-dark uppercase">
-              ARCHIVE OF GRACE
+              {hero.eyebrow}
             </p>
             <h1
               id="gallery-hero-title"
               className="m-0 mb-4 font-serif text-[48px] leading-[1.2] font-bold tracking-[-0.96px] text-burgundy max-[680px]:text-[32px]"
             >
-              Gallery of Amarta
+              {hero.title}
             </h1>
             <p className="mx-auto mb-7 max-w-[672px] font-sans text-[16px] leading-[1.6] text-ink">
-              A visual journey through the rhythmic soul of Nusantara, documenting the discipline and
-              poise of traditional dance preserved for the modern stage.
+              {hero.body}
             </p>
             <OrnamentDivider variant="star" />
           </div>
@@ -65,9 +68,9 @@ export default function GalleryPage() {
         <section id="gallery-grid" aria-label="Arsip Galeri Foto" className="pb-24">
           <div className="page-container">
             <div className="mb-14 grid grid-cols-3 gap-8 max-[1024px]:grid-cols-2 max-[1024px]:gap-6 max-[680px]:grid-cols-1 max-[680px]:gap-5">
-              {GALLERY_ITEMS.map((item) => (
+              {gallery.map((item) => (
                 <article
-                  key={item.id}
+                  key={item.id || item.slug}
                   className="group flex cursor-pointer flex-col gap-[18px] rounded-[2px] border border-gold-dark/10 bg-sand px-[9px] pt-[9px] pb-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold-dark/25 hover:shadow-[0_16px_36px_rgb(65_0_7/8%)]"
                   onClick={() => setSelectedItem(item)}
                   onKeyDown={(event) => {
@@ -83,8 +86,8 @@ export default function GalleryPage() {
                   <div className="relative h-[206px] overflow-hidden rounded-[2px] bg-[#e9e1dc] max-[680px]:h-[220px]">
                     <img
                       className="h-full w-full object-cover transition-transform duration-400 group-hover:scale-105"
-                      src={item.image}
-                      alt={item.alt}
+                      src={item.image_url}
+                      alt={item.image_alt}
                       loading="lazy"
                     />
                     <div
@@ -146,23 +149,21 @@ export default function GalleryPage() {
               id="cta-title"
               className="m-0 font-serif text-[36px] leading-[1.3] font-semibold tracking-[-0.36px] text-gold-pale max-[680px]:text-[28px]"
             >
-              Experience the Motion
+              {cta.title}
             </h2>
-            <p className="m-0 mb-4 font-sans text-[16px] leading-[1.6] text-cream/90">
-              Join our seasonal performances or enroll in our heritage masterclasses.
-            </p>
+            <p className="m-0 mb-4 font-sans text-[16px] leading-[1.6] text-cream/90">{cta.body}</p>
             <div className="flex flex-wrap items-center justify-center gap-4 max-[680px]:w-full max-[680px]:flex-col">
               <Link
                 className="inline-flex items-center justify-center rounded-[2px] bg-gold-dark px-9 py-[15px] font-sans text-[16px] font-semibold tracking-[0.5px] text-white uppercase no-underline transition-all duration-250 hover:-translate-y-0.5 hover:bg-[#917500] hover:shadow-[0_4px_14px_rgb(0_0_0/25%)] max-[680px]:w-full"
-                to="/booking"
+                to={cta.cta_primary_href || "/booking"}
               >
-                BOOK A PERFORMANCE
+                {cta.cta_primary_label || "BOOK A PERFORMANCE"}
               </Link>
               <Link
                 className="inline-flex items-center justify-center rounded-[2px] border border-gold-dark bg-transparent px-9 py-[15px] font-sans text-[16px] font-semibold tracking-[0.5px] text-gold-pale uppercase no-underline transition-all duration-250 hover:-translate-y-0.5 hover:border-gold-pale hover:bg-gold-dark/20 hover:text-white max-[680px]:w-full"
-                to="/#booking"
+                to={cta.cta_secondary_href || "/#booking"}
               >
-                INQUIRE CLASSES
+                {cta.cta_secondary_label || "INQUIRE CLASSES"}
               </Link>
             </div>
           </div>

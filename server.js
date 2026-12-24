@@ -1,7 +1,14 @@
+require("dotenv").config();
 const fs = require("node:fs");
 const path = require("node:path");
-const Database = require("better-sqlite3");
+const cookieParser = require("cookie-parser");
 const express = require("express");
+const { createPool } = require("./db/pool");
+const { createPostgresRepository } = require("./db/repository");
+const { ensureSchema, seedDatabase } = require("./db/seed");
+const { attachAuth } = require("./middleware/auth");
+const { createAuthRouter } = require("./routes/authRoutes");
+const { createAdminRouter } = require("./routes/adminRoutes");
 
 const projectDirectory = __dirname;
 const assetsDirectory = path.join(projectDirectory, "assets");
@@ -10,52 +17,33 @@ const distIndexHtml = path.join(distDirectory, "index.html");
 const rootIndexHtml = path.join(projectDirectory, "index.html");
 
 function createApp(options = {}) {
-  const databasePath =
-    options.databasePath || process.env.DATABASE_PATH || path.join(projectDirectory, "data", "registrations.sqlite");
-
-  if (databasePath !== ":memory:") {
-    fs.mkdirSync(path.dirname(databasePath), { recursive: true });
-  }
-
-  const database = new Database(databasePath);
-  database.pragma("journal_mode = WAL");
-  database.exec(`
-    CREATE TABLE IF NOT EXISTS registrations (
-      id INTEGER PRIMARY KEY,
-      name TEXT NOT NULL CHECK(length(name) BETWEEN 1 AND 100),
-      email TEXT NOT NULL UNIQUE CHECK(length(email) <= 254),
-      created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
-    );
-
-    CREATE TABLE IF NOT EXISTS bookings (
-      id INTEGER PRIMARY KEY,
-      name TEXT NOT NULL CHECK(length(name) BETWEEN 1 AND 100),
-      phone TEXT NOT NULL CHECK(length(phone) BETWEEN 1 AND 50),
-      location TEXT NOT NULL CHECK(length(location) BETWEEN 1 AND 255),
-      event_date TEXT NOT NULL,
-      dancer_count INTEGER,
-      event_type TEXT NOT NULL,
-      notes TEXT,
-      created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
-    );
-  `);
-
-  const insertRegistration = database.prepare(
-    "INSERT INTO registrations (name, email) VALUES (?, ?) RETURNING id, name, created_at"
-  );
-  const insertBooking = database.prepare(
-    "INSERT INTO bookings (name, phone, location, event_date, dancer_count, event_type, notes) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id, name, created_at"
-  );
+  const ownPool = !options.repository && !options.pool;
+  const pool = options.pool || (options.repository ? null : createPool(options));
+  const repository = options.repository || createPostgresRepository(pool);
   const app = express();
 
   app.disable("x-powered-by");
-  app.use(express.json({ limit: "10kb" }));
+  app.use(express.json({ limit: "64kb" }));
+  app.use(cookieParser());
+  app.use(attachAuth({ jwtSecret: options.jwtSecret }));
 
   app.get("/api/health", (_request, response) => {
-    response.json({ status: "ok" });
+    response.json({ status: "ok", database: "postgresql" });
   });
 
-  app.post("/api/registrations", (request, response, next) => {
+  app.get("/api/content", async (_request, response, next) => {
+    try {
+      const content = await repository.getPublicSiteContent();
+      return response.json(content);
+    } catch (error) {
+      return next(error);
+    }
+  });
+
+  app.use("/api/auth", createAuthRouter(repository, { jwtSecret: options.jwtSecret }));
+  app.use("/api/admin", createAdminRouter(repository));
+
+  app.post("/api/registrations", async (request, response, next) => {
     const body =
       request.body && typeof request.body === "object" && !Array.isArray(request.body)
         ? request.body
@@ -72,7 +60,7 @@ function createApp(options = {}) {
     }
 
     try {
-      const registration = insertRegistration.get(name, email);
+      const registration = await repository.createRegistration({ name, email });
       return response.status(201).json({
         message: "Pendaftaran berhasil diterima.",
         registration: {
@@ -82,7 +70,7 @@ function createApp(options = {}) {
         }
       });
     } catch (error) {
-      if (error.code === "SQLITE_CONSTRAINT_UNIQUE") {
+      if (error.code === "23505" || error.code === "SQLITE_CONSTRAINT_UNIQUE") {
         return response.status(409).json({ message: "Email tersebut sudah terdaftar." });
       }
 
@@ -90,7 +78,7 @@ function createApp(options = {}) {
     }
   });
 
-  app.post("/api/bookings", (request, response, next) => {
+  app.post("/api/bookings", async (request, response, next) => {
     const body =
       request.body && typeof request.body === "object" && !Array.isArray(request.body)
         ? request.body
@@ -100,9 +88,10 @@ function createApp(options = {}) {
     const location = typeof body.location === "string" ? body.location.trim().replace(/\s+/g, " ") : "";
     const eventDate = typeof body.event_date === "string" ? body.event_date.trim() : "";
     const eventType = typeof body.event_type === "string" ? body.event_type.trim() : "";
-    const parsedDancerCount = body.dancer_count !== undefined && body.dancer_count !== null && body.dancer_count !== ""
-      ? parseInt(body.dancer_count, 10)
-      : null;
+    const parsedDancerCount =
+      body.dancer_count !== undefined && body.dancer_count !== null && body.dancer_count !== ""
+        ? Number.parseInt(body.dancer_count, 10)
+        : null;
     const dancerCount = Number.isInteger(parsedDancerCount) && parsedDancerCount > 0 ? parsedDancerCount : null;
     const notes = typeof body.notes === "string" ? body.notes.trim() : "";
 
@@ -127,15 +116,15 @@ function createApp(options = {}) {
     }
 
     try {
-      const booking = insertBooking.get(
+      const booking = await repository.createBooking({
         name,
         phone,
         location,
         eventDate,
         dancerCount,
         eventType,
-        notes || null
-      );
+        notes: notes || null
+      });
       return response.status(201).json({
         message: "Permintaan booking berhasil diterima! Tim Mustika Amarta akan segera menghubungi Anda.",
         booking: {
@@ -152,14 +141,27 @@ function createApp(options = {}) {
   app.use("/assets", express.static(assetsDirectory, { dotfiles: "ignore", index: false }));
   app.use(express.static(distDirectory, { dotfiles: "ignore", index: false }));
 
-  app.get(["/", "/profile", "/profile.html", "/gallery", "/gallery.html", "/booking", "/booking.html"], (_request, response, next) => {
-    const entryFile = fs.existsSync(distIndexHtml) ? distIndexHtml : rootIndexHtml;
-    response.sendFile(entryFile, (error) => {
-      if (error) {
-        next(error);
-      }
-    });
-  });
+  app.get(
+    [
+      "/",
+      "/profile",
+      "/profile.html",
+      "/gallery",
+      "/gallery.html",
+      "/booking",
+      "/booking.html",
+      "/login",
+      "/admin"
+    ],
+    (_request, response, next) => {
+      const entryFile = fs.existsSync(distIndexHtml) ? distIndexHtml : rootIndexHtml;
+      response.sendFile(entryFile, (error) => {
+        if (error) {
+          next(error);
+        }
+      });
+    }
+  );
 
   app.use((request, response) => {
     if (request.path.startsWith("/api/")) {
@@ -193,11 +195,17 @@ function createApp(options = {}) {
 
   return {
     app,
-    closeDatabase: () => database.close()
+    pool,
+    repository,
+    closeDatabase: async () => {
+      if (ownPool && pool) {
+        await pool.end();
+      }
+    }
   };
 }
 
-if (require.main === module) {
+async function startServer() {
   const port = Number(process.env.PORT || 3000);
   const host = process.env.HOST || "127.0.0.1";
 
@@ -205,25 +213,36 @@ if (require.main === module) {
     throw new Error("PORT harus berupa angka antara 1 dan 65535.");
   }
 
-  const { app, closeDatabase } = createApp();
+  const pool = createPool();
+  await ensureSchema(pool);
+  await seedDatabase(pool);
+
+  const { app, closeDatabase } = createApp({ pool });
   const server = app.listen(port, host, () => {
     console.log(`Mustika Amarta berjalan di http://${host}:${port}`);
   });
 
-  server.on("error", (error) => {
+  server.on("error", async (error) => {
     console.error("Server failed to start:", error.message);
-    closeDatabase();
+    await closeDatabase();
     process.exitCode = 1;
   });
 
   const shutdown = () => {
-    server.close(() => {
-      closeDatabase();
+    server.close(async () => {
+      await closeDatabase();
     });
   };
 
   process.on("SIGINT", shutdown);
   process.on("SIGTERM", shutdown);
+}
+
+if (require.main === module) {
+  startServer().catch((error) => {
+    console.error("Gagal menjalankan server:", error.message);
+    process.exitCode = 1;
+  });
 }
 
 module.exports = { createApp };
