@@ -79,53 +79,24 @@ test("rejects duplicate email addresses regardless of letter case", async () => 
   });
 });
 
-test("serves profile page correctly", async () => {
+test("serves React SPA entry for app routes", async () => {
   await withServer(async (baseUrl) => {
-    const response = await fetch(`${baseUrl}/profile`);
-    const html = await response.text();
+    for (const route of ["/", "/profile", "/gallery", "/booking"]) {
+      const response = await fetch(`${baseUrl}${route}`);
+      const html = await response.text();
 
-    assert.equal(response.status, 200);
-    assert.match(html, /<title>Profil — Mustika Amarta<\/title>/);
-    assert.match(html, /Menjaga Marwah Melalui Gerak/);
-    assert.match(html, /Perjalanan Mustika Amarta/);
-    assert.match(html, /Khasanah Gerak Klasik/);
-    assert.match(html, /Khazanah Musik Tradisional/);
-    assert.match(html, /Para Pengajar Amarta/);
+      assert.equal(response.status, 200);
+      assert.match(html, /<title>Mustika Amarta — Pelestari Budaya Nusantara<\/title>/);
+      assert.match(html, /<div id="root"><\/div>/);
+    }
   });
 });
 
-test("serves gallery page correctly", async () => {
+test("serves static assets correctly", async () => {
   await withServer(async (baseUrl) => {
-    const response = await fetch(`${baseUrl}/gallery`);
-    const html = await response.text();
-
+    const response = await fetch(`${baseUrl}/assets/booking-reog.png`);
     assert.equal(response.status, 200);
-    assert.match(html, /<title>Gallery — Mustika Amarta<\/title>/);
-    assert.match(html, /Gallery of Amarta/);
-    assert.match(html, /Archive of Grace/i);
-    assert.match(html, /Serimpi Sangupati/);
-    assert.match(html, /Legong Keraton/);
-    assert.match(html, /Experience the Motion/);
-  });
-});
-
-test("serves booking page correctly", async () => {
-  await withServer(async (baseUrl) => {
-    const response = await fetch(`${baseUrl}/booking`);
-    const html = await response.text();
-
-    assert.equal(response.status, 200);
-    assert.match(html, /<title>Booking — Mustika Amarta<\/title>/);
-    assert.match(html, /PELAYANAN BUDAYA/);
-    assert.match(html, /Pendaftaran Anggota Baru/);
-    assert.match(html, /FORM BOOKING/);
-    assert.match(html, /Jenis Acara yang Dilayani/);
-    assert.match(html, /Festival Budaya/);
-    assert.match(html, /Pernikahan/);
-    assert.match(html, /Acara Instansi/);
-    assert.match(html, /Perayaan Daerah/);
-    assert.match(html, /Acara Sekolah/);
-    assert.match(html, /assets\/booking-reog\.png/);
+    assert.match(response.headers.get("content-type") || "", /^image\/png/);
   });
 });
 

@@ -5,6 +5,9 @@ const express = require("express");
 
 const projectDirectory = __dirname;
 const assetsDirectory = path.join(projectDirectory, "assets");
+const distDirectory = path.join(projectDirectory, "dist");
+const distIndexHtml = path.join(distDirectory, "index.html");
+const rootIndexHtml = path.join(projectDirectory, "index.html");
 
 function createApp(options = {}) {
   const databasePath =
@@ -146,52 +149,26 @@ function createApp(options = {}) {
     }
   });
 
-  app.get("/", (_request, response, next) => {
-    response.sendFile(path.join(projectDirectory, "index.html"), (error) => {
-      if (error) {
-        next(error);
-      }
-    });
-  });
-
-  app.get(["/profile", "/profile.html"], (_request, response, next) => {
-    response.sendFile(path.join(projectDirectory, "profile.html"), (error) => {
-      if (error) {
-        next(error);
-      }
-    });
-  });
-
-  app.get(["/gallery", "/gallery.html"], (_request, response, next) => {
-    response.sendFile(path.join(projectDirectory, "gallery.html"), (error) => {
-      if (error) {
-        next(error);
-      }
-    });
-  });
-
-  app.get(["/booking", "/booking.html"], (_request, response, next) => {
-    response.sendFile(path.join(projectDirectory, "booking.html"), (error) => {
-      if (error) {
-        next(error);
-      }
-    });
-  });
-
-  app.get("/styles.css", (_request, response, next) => {
-    response.sendFile(path.join(projectDirectory, "styles.css"), (error) => {
-      if (error) {
-        next(error);
-      }
-    });
-  });
-
   app.use("/assets", express.static(assetsDirectory, { dotfiles: "ignore", index: false }));
-  app.use("/components", express.static(path.join(projectDirectory, "components"), { dotfiles: "ignore", index: false }));
+  app.use(express.static(distDirectory, { dotfiles: "ignore", index: false }));
+
+  app.get(["/", "/profile", "/profile.html", "/gallery", "/gallery.html", "/booking", "/booking.html"], (_request, response, next) => {
+    const entryFile = fs.existsSync(distIndexHtml) ? distIndexHtml : rootIndexHtml;
+    response.sendFile(entryFile, (error) => {
+      if (error) {
+        next(error);
+      }
+    });
+  });
 
   app.use((request, response) => {
     if (request.path.startsWith("/api/")) {
       return response.status(404).json({ message: "Endpoint tidak ditemukan." });
+    }
+
+    if (request.method === "GET" && !request.path.startsWith("/assets/")) {
+      const entryFile = fs.existsSync(distIndexHtml) ? distIndexHtml : rootIndexHtml;
+      return response.sendFile(entryFile);
     }
 
     return response.status(404).type("text").send("Halaman tidak ditemukan.");
